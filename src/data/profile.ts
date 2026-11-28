@@ -4,6 +4,7 @@ export const profile = {
   role: "Desenvolvedor Senior",
   location: "Adamantina/SP",
   phone: "(18) 99703-1540",
+  whatsapp: "https://wa.me/5518997031540",
   email: "developer.marques@gmail.com",
   linkedin: "https://www.linkedin.com/in/willianmarques19",
   github: "https://github.com/devmarques",

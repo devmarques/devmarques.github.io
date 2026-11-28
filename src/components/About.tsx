@@ -46,14 +46,24 @@ export function About() {
               <p className="text-sm leading-relaxed">
                 {profile.location} · {profile.phone} · {profile.email}
               </p>
-              <a
-                href={profile.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-1 inline-block text-sm text-[var(--stamp)] hover:underline"
-              >
-                LinkedIn
-              </a>
+              <div className="mt-2 flex flex-wrap gap-4">
+                <a
+                  href={profile.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-[var(--stamp)] hover:underline"
+                >
+                  WhatsApp
+                </a>
+                <a
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-[var(--stamp)] hover:underline"
+                >
+                  LinkedIn
+                </a>
+              </div>
             </div>
           </div>
 

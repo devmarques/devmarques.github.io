@@ -29,8 +29,13 @@ export function Hero() {
             <a href="#experiencia" className="btn-primary">
               Ver experiência
             </a>
-            <a href="#contato" className="btn-ghost">
-              Contato
+            <a
+              href={profile.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-ghost"
+            >
+              WhatsApp
             </a>
             <a
               href={profile.linkedin}

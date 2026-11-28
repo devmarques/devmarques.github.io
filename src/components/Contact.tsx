@@ -28,12 +28,33 @@ export function Contact() {
             </p>
             <a href={`tel:+55${profile.phone.replace(/\D/g, "")}`}>{profile.phone}</a>
           </div>
+          <div className="field-row">
+            <p className="font-mono-label text-[10px] uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+              WhatsApp
+            </p>
+            <a
+              href={profile.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-lg hover:text-[var(--stamp)]"
+            >
+              Conversar no WhatsApp
+            </a>
+          </div>
           <div className="mt-5 flex flex-wrap gap-3">
+            <a
+              href={profile.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary"
+            >
+              WhatsApp
+            </a>
             <a
               href={profile.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-primary"
+              className="btn-ghost"
             >
               LinkedIn
             </a>
