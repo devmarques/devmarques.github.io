@@ -12,6 +12,9 @@ const config: Config = {
         background: "var(--background)",
         foreground: "var(--foreground)",
       },
+      height: {
+        "18": "4.5rem",
+      },
     },
   },
   plugins: [],

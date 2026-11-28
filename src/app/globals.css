@@ -3,25 +3,112 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #e7eef3;
+  --bg-deep: #d3dde6;
+  --ink: #0b1720;
+  --ink-muted: #3d5160;
+  --accent: #0b7a6a;
+  --steel: #2b5a8a;
+  --line: rgba(11, 23, 32, 0.12);
+  --surface: #f3f7fa;
+  --background: var(--bg);
+  --foreground: var(--ink);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: var(--font-body), system-ui, sans-serif;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+@layer components {
+  .font-display {
+    font-family: var(--font-display), var(--font-body), system-ui, sans-serif;
+  }
+
+  .section-pad {
+    @apply py-20 md:py-28;
+  }
+
+  .section-kicker {
+    @apply text-xs font-medium uppercase tracking-[0.22em] text-[var(--accent)];
+  }
+
+  .section-title {
+    @apply mt-3 font-display text-3xl font-semibold tracking-tight text-[var(--ink)] md:text-4xl;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center bg-[var(--ink)] px-5 py-3 text-sm font-medium text-[var(--bg)] transition-transform duration-300 hover:-translate-y-0.5;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center border bg-transparent px-5 py-3 text-sm font-medium text-[var(--ink)] transition-[border-color,transform] duration-300 hover:-translate-y-0.5;
+    border-color: color-mix(in srgb, var(--ink) 25%, transparent);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--ink);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes orbit-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.9;
+  }
+}
+
+.hero-rise {
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-rise-delay {
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.hero-rise-delay-2 {
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+.hero-orbit {
+  animation: orbit-pulse 7s ease-in-out infinite;
+}
+
+.hero-orbit-delay {
+  animation: orbit-pulse 7s ease-in-out 1.2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-rise,
+  .hero-rise-delay,
+  .hero-rise-delay-2,
+  .hero-orbit,
+  .hero-orbit-delay {
+    animation: none;
   }
 }

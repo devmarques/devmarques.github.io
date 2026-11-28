@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfólio — Willian Marques
 
-## Getting Started
+Site de portfólio em **Next.js + React**, otimizado para publicação gratuita no **GitHub Pages**.
 
-First, run the development server:
+## Desenvolvimento
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Conteúdo
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Edite os dados em `src/data/profile.ts` (contato, skills, experiência, projetos e links do GitHub).
 
-## Learn More
+## Build estático (GitHub Pages)
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+A pasta `out/` é o site pronto para hospedar.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Opção A — repositório `seuusuario.github.io`
 
-## Deploy on Vercel
+1. Crie o repositório com esse nome exato.
+2. Envie o código (ou só o conteúdo de `out/` na branch `main`).
+3. Em **Settings → Pages**, publique a branch/`out` conforme a configuração escolhida.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Opção B — repositório de projeto (ex.: `portfolio-willian`)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Em `next.config.mjs`, descomente `basePath` e `assetPrefix` com o nome do repo.
+2. Faça o build de novo.
+3. Publique a pasta `out/` via GitHub Pages (branch `gh-pages` ou Action).
+
+### Action sugerida (deploy automático)
+
+Crie `.github/workflows/deploy.yml` apontando para `out/` após `npm run build`, ou use a action oficial do Next/GitHub Pages.
+
+## Contato
+
+- Email: developer.marques@gmail.com
+- LinkedIn: [willianmarques19](https://www.linkedin.com/in/willianmarques19)
