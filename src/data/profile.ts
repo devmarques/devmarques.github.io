@@ -6,8 +6,7 @@ export const profile = {
   phone: "(18) 99703-1540",
   email: "developer.marques@gmail.com",
   linkedin: "https://www.linkedin.com/in/willianmarques19",
-  /** Atualize com o seu usuário do GitHub */
-  github: "https://github.com/willianmarques19",
+  github: "https://github.com/devmarques",
   headline: "Sistemas ERP e aplicações corporativas de alta complexidade.",
   summary:
     "Mais de 8 anos construindo e evoluindo sistemas comerciais, financeiros e fiscais — com foco em performance, estabilidade e integrações REST.",
