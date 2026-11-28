@@ -23,9 +23,12 @@ Edite os dados em `src/data/profile.ts` (contato, skills, experiência, projetos
 npm run build
 ```
 
-A pasta `out/` é o site pronto para hospedar. O deploy automático roda via GitHub Actions em push para `main`.
+A pasta `out/` é o site pronto para hospedar. O deploy automático publica na branch `gh-pages`.
 
-Em **Settings → Pages**, escolha a source **GitHub Actions**.
+Em **Settings → Pages**:
+1. Source: **Deploy from a branch**
+2. Branch: **gh-pages** / **/(root)**
+3. Save
 
 ## Contato
 
