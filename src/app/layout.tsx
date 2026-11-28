@@ -1,17 +1,26 @@
 import type { Metadata } from "next";
-import { Manrope, Syne } from "next/font/google";
+import { Anybody, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import { profile } from "@/data/profile";
 import "./globals.css";
 
-const manrope = Manrope({
+const plexSans = IBM_Plex_Sans({
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   variable: "--font-body",
   display: "swap",
 });
 
-const syne = Syne({
+const anybody = Anybody({
   subsets: ["latin"],
+  weight: ["500", "700", "800"],
   variable: "--font-display",
+  display: "swap",
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -33,7 +42,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
-      <body className={`${manrope.variable} ${syne.variable} antialiased`}>
+      <body
+        className={`${plexSans.variable} ${anybody.variable} ${plexMono.variable} antialiased`}
+      >
         {children}
       </body>
     </html>

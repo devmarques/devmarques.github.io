@@ -4,12 +4,12 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[var(--line)] py-8">
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 text-sm text-[var(--ink-muted)] md:flex-row md:items-center md:justify-between md:px-8">
+    <footer className="border-t border-[var(--rule-strong)] py-6">
+      <div className="shell flex flex-col gap-2 font-mono-label text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)] md:flex-row md:items-center md:justify-between">
         <p>
-          © {year} {profile.fullName}
+          © {year} · {profile.fullName}
         </p>
-        <p>{profile.location}</p>
+        <p>Documento gerado para recrutamento · {profile.location}</p>
       </div>
     </footer>
   );

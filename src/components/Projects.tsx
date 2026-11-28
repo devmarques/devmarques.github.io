@@ -2,45 +2,52 @@ import { projects } from "@/data/profile";
 
 export function Projects() {
   return (
-    <section id="projetos" className="section-pad border-t border-[var(--line)] bg-[var(--bg-deep)]/45">
-      <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <p className="section-kicker">Portfólio</p>
-        <h2 className="section-title">Projetos e entregas</h2>
+    <section id="projetos" className="section-band bg-[color-mix(in_srgb,var(--bg-panel)_65%,transparent)]">
+      <div className="shell">
+        <p className="kicker">Módulo 04</p>
+        <h2 className="section-heading mt-3">Protocolo de entregas</h2>
         <p className="mt-3 max-w-2xl text-[var(--ink-muted)]">
-          Destaques da atuação profissional. Substitua os links pelos repositórios
-          públicos do GitHub quando quiser expor o código.
+          Cada item é uma fatia real da atuação profissional. Troque os links pelos
+          repositórios públicos quando quiser expor código.
         </p>
 
-        <ul className="mt-10 divide-y divide-[var(--line)] border-y border-[var(--line)]">
-          {projects.map((project) => (
+        <ol className="mt-10 space-y-4">
+          {projects.map((project, index) => (
             <li key={project.title}>
               <a
                 href={project.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="project-row group flex flex-col gap-4 py-7 transition-colors md:flex-row md:items-end md:justify-between md:gap-10"
+                className="module-frame group grid gap-4 p-4 transition-transform duration-300 hover:-translate-y-1 md:grid-cols-[88px_1fr_auto] md:items-center md:gap-6 md:p-5"
               >
-                <div className="max-w-2xl">
-                  <p className="text-xs uppercase tracking-[0.18em] text-[var(--accent)]">
+                <div className="font-mono-label text-sm text-[var(--stamp)]">
+                  ENT-{String(index + 1).padStart(2, "0")}
+                </div>
+
+                <div>
+                  <p className="font-mono-label text-[10px] uppercase tracking-[0.16em] text-[var(--ink-muted)]">
                     {project.kind}
                   </p>
-                  <h3 className="mt-2 font-display text-xl font-semibold text-[var(--ink)] transition-transform duration-300 group-hover:translate-x-1 md:text-2xl">
+                  <h3 className="mt-1 font-display text-2xl font-bold uppercase tracking-tight">
                     {project.title}
                   </h3>
-                  <p className="mt-2 text-[var(--ink-muted)]">{project.description}</p>
-                  <p className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-sm text-[var(--ink)]/70">
+                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--ink-muted)] md:text-base">
+                    {project.description}
+                  </p>
+                  <p className="mt-3 flex flex-wrap gap-x-3 gap-y-1 font-mono-label text-[11px] uppercase tracking-[0.1em]">
                     {project.tags.map((tag) => (
                       <span key={tag}>{tag}</span>
                     ))}
                   </p>
                 </div>
-                <span className="shrink-0 text-sm font-medium text-[var(--accent)] transition-transform duration-300 group-hover:translate-x-1">
+
+                <span className="font-mono-label text-xs uppercase tracking-[0.14em] text-[var(--stamp)] transition-transform duration-300 group-hover:translate-x-1">
                   Abrir →
                 </span>
               </a>
             </li>
           ))}
-        </ul>
+        </ol>
       </div>
     </section>
   );

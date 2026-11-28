@@ -3,14 +3,14 @@
 @tailwind utilities;
 
 :root {
-  --bg: #e7eef3;
-  --bg-deep: #d3dde6;
-  --ink: #0b1720;
-  --ink-muted: #3d5160;
-  --accent: #0b7a6a;
-  --steel: #2b5a8a;
-  --line: rgba(11, 23, 32, 0.12);
-  --surface: #f3f7fa;
+  --bg: #eef1ec;
+  --bg-panel: #e3e8e1;
+  --ink: #151916;
+  --ink-muted: #4f5a52;
+  --stamp: #c81e1e;
+  --signal: #1f6b4a;
+  --rule: rgba(21, 25, 22, 0.14);
+  --rule-strong: rgba(21, 25, 22, 0.55);
   --background: var(--bg);
   --foreground: var(--ink);
 }
@@ -21,8 +21,17 @@ html {
 
 body {
   color: var(--ink);
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(rgba(21, 25, 22, 0.04) 0.7px, transparent 0.7px),
+    linear-gradient(180deg, #f3f6f2 0%, var(--bg) 42%, #e7ece5 100%);
+  background-size: 3px 3px, auto;
   font-family: var(--font-body), system-ui, sans-serif;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--stamp) 22%, white);
+  color: var(--ink);
 }
 
 @layer components {
@@ -30,36 +39,50 @@ body {
     font-family: var(--font-display), var(--font-body), system-ui, sans-serif;
   }
 
-  .section-pad {
-    @apply py-20 md:py-28;
+  .font-mono-label {
+    font-family: var(--font-mono), ui-monospace, monospace;
   }
 
-  .section-kicker {
-    @apply text-xs font-medium uppercase tracking-[0.22em] text-[var(--accent)];
+  .shell {
+    @apply mx-auto w-full max-w-[1180px] px-4 md:px-6;
   }
 
-  .section-title {
-    @apply mt-3 font-display text-3xl font-semibold tracking-tight text-[var(--ink)] md:text-4xl;
+  .module-frame {
+    border: 1.5px solid var(--rule-strong);
+    background: color-mix(in srgb, var(--bg-panel) 72%, white);
+    box-shadow: 4px 4px 0 color-mix(in srgb, var(--ink) 12%, transparent);
+  }
+
+  .section-band {
+    @apply border-y py-16 md:py-24;
+    border-color: var(--rule);
+  }
+
+  .kicker {
+    @apply font-mono-label text-[11px] uppercase tracking-[0.22em] text-[var(--stamp)];
+  }
+
+  .section-heading {
+    @apply font-display text-[clamp(2rem,5vw,3.4rem)] font-bold uppercase leading-[0.92] tracking-[-0.03em] text-[var(--ink)];
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center bg-[var(--ink)] px-5 py-3 text-sm font-medium text-[var(--bg)] transition-transform duration-300 hover:-translate-y-0.5;
+    @apply inline-flex items-center justify-center bg-[var(--ink)] px-5 py-3 font-mono-label text-xs uppercase tracking-[0.16em] text-[var(--bg)] transition-transform duration-300 hover:-translate-y-0.5;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center border bg-transparent px-5 py-3 text-sm font-medium text-[var(--ink)] transition-[border-color,transform] duration-300 hover:-translate-y-0.5;
-    border-color: color-mix(in srgb, var(--ink) 25%, transparent);
+    @apply inline-flex items-center justify-center border border-[var(--ink)] bg-transparent px-5 py-3 font-mono-label text-xs uppercase tracking-[0.16em] text-[var(--ink)] transition-transform duration-300 hover:-translate-y-0.5;
   }
 
-  .btn-ghost:hover {
-    border-color: var(--ink);
+  .field-row {
+    @apply grid gap-1 border-b border-[var(--rule)] py-3;
   }
 }
 
-@keyframes rise {
+@keyframes rise-in {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(22px);
   }
   to {
     opacity: 1;
@@ -67,36 +90,68 @@ body {
   }
 }
 
-@keyframes orbit-pulse {
-  0%,
+@keyframes stamp-in {
+  0% {
+    opacity: 0;
+    transform: rotate(-18deg) scale(1.35);
+  }
+  60% {
+    opacity: 1;
+    transform: rotate(-8deg) scale(0.96);
+  }
   100% {
-    transform: scale(1);
-    opacity: 0.55;
-  }
-  50% {
-    transform: scale(1.06);
-    opacity: 0.9;
+    opacity: 1;
+    transform: rotate(-10deg) scale(1);
   }
 }
 
-.hero-rise {
-  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
-.hero-rise-delay {
-  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+@keyframes hatch-drift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 48px 24px;
+  }
 }
 
-.hero-rise-delay-2 {
-  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+.anim-rise {
+  animation: rise-in 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-.hero-orbit {
-  animation: orbit-pulse 7s ease-in-out infinite;
+.anim-rise-2 {
+  animation: rise-in 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) 0.12s both;
 }
 
-.hero-orbit-delay {
-  animation: orbit-pulse 7s ease-in-out 1.2s infinite;
+.anim-rise-3 {
+  animation: rise-in 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) 0.22s both;
+}
+
+.anim-stamp {
+  animation: stamp-in 0.9s cubic-bezier(0.2, 0.9, 0.2, 1) 0.35s both;
+}
+
+.marquee-track {
+  animation: marquee 28s linear infinite;
+}
+
+.hero-hatch {
+  background-image: repeating-linear-gradient(
+    -32deg,
+    transparent,
+    transparent 10px,
+    rgba(20, 17, 15, 0.045) 10px,
+    rgba(20, 17, 15, 0.045) 11px
+  );
+  animation: hatch-drift 18s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -104,11 +159,12 @@ body {
     scroll-behavior: auto;
   }
 
-  .hero-rise,
-  .hero-rise-delay,
-  .hero-rise-delay-2,
-  .hero-orbit,
-  .hero-orbit-delay {
+  .anim-rise,
+  .anim-rise-2,
+  .anim-rise-3,
+  .anim-stamp,
+  .marquee-track,
+  .hero-hatch {
     animation: none;
   }
 }

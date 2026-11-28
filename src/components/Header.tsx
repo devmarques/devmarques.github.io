@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { profile } from "@/data/profile";
 
 const links = [
-  { href: "#sobre", label: "Sobre" },
-  { href: "#skills", label: "Skills" },
-  { href: "#experiencia", label: "Experiência" },
-  { href: "#projetos", label: "Projetos" },
-  { href: "#contato", label: "Contato" },
+  { href: "#sobre", label: "01 Sobre" },
+  { href: "#skills", label: "02 Stack" },
+  { href: "#experiencia", label: "03 Trajetória" },
+  { href: "#projetos", label: "04 Entregas" },
+  { href: "#contato", label: "05 Contato" },
 ] as const;
 
 export function Header() {
@@ -16,7 +15,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 16);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -24,27 +23,23 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background,box-shadow,backdrop-filter] duration-300 ${
-        scrolled
-          ? "border-b border-[var(--line)] bg-[color-mix(in_srgb,var(--bg)_88%,transparent)] backdrop-blur-md"
-          : "bg-transparent"
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        scrolled ? "border-b border-[var(--rule)] bg-[color-mix(in_srgb,var(--bg)_92%,white)]" : ""
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:h-18 md:px-8">
-        <a
-          href="#topo"
-          className="font-display text-lg font-semibold tracking-tight text-[var(--ink)]"
-        >
-          {profile.name.split(" ")[0]}
-          <span className="text-[var(--accent)]">.</span>
+      <div className="shell flex h-14 items-center justify-between md:h-16">
+        <a href="#topo" className="font-mono-label text-xs uppercase tracking-[0.18em]">
+          <span className="text-[var(--stamp)]">WM</span>
+          <span className="mx-2 text-[var(--rule-strong)]">/</span>
+          <span>REGISTRO TÉCNICO</span>
         </a>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Principal">
+        <nav className="hidden items-center gap-5 lg:flex" aria-label="Principal">
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"
+              className="font-mono-label text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)] transition-colors hover:text-[var(--stamp)]"
             >
               {link.label}
             </a>
@@ -53,36 +48,26 @@ export function Header() {
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center text-[var(--ink)] md:hidden"
+          className="font-mono-label text-[11px] uppercase tracking-[0.16em] lg:hidden"
           aria-expanded={open}
           aria-controls="menu-mobile"
-          aria-label={open ? "Fechar menu" : "Abrir menu"}
           onClick={() => setOpen((v) => !v)}
         >
-          <span className="sr-only">Menu</span>
-          <span className="flex w-5 flex-col gap-1.5">
-            <span
-              className={`h-px w-full bg-current transition-transform ${open ? "translate-y-[3.5px] rotate-45" : ""}`}
-            />
-            <span
-              className={`h-px w-full bg-current transition-transform ${open ? "-translate-y-[3.5px] -rotate-45" : ""}`}
-            />
-          </span>
+          {open ? "Fechar" : "Menu"}
         </button>
       </div>
 
       {open ? (
         <nav
           id="menu-mobile"
-          className="border-b border-[var(--line)] bg-[var(--bg)] px-5 py-4 md:hidden"
-          aria-label="Mobile"
+          className="border-b border-[var(--rule)] bg-[var(--bg)] px-4 py-4 lg:hidden"
         >
-          <ul className="flex flex-col gap-3">
+          <ul className="space-y-3">
             {links.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="block py-1 text-[var(--ink)]"
+                  className="font-mono-label text-sm uppercase tracking-[0.14em]"
                   onClick={() => setOpen(false)}
                 >
                   {link.label}

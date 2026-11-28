@@ -1,30 +1,38 @@
 import { skills } from "@/data/profile";
 
 const groups = [
-  { title: "Linguagens", items: skills.languages },
-  { title: "Bancos de dados", items: skills.databases },
-  { title: "Arquitetura e práticas", items: skills.practices },
-  { title: "Ferramentas", items: skills.tools },
+  { code: "LG", title: "Linguagens", items: skills.languages },
+  { code: "DB", title: "Bancos", items: skills.databases },
+  { code: "AR", title: "Arquitetura", items: skills.practices },
+  { code: "TL", title: "Ferramentas", items: skills.tools },
 ] as const;
 
 export function Skills() {
   return (
-    <section id="skills" className="section-pad border-t border-[var(--line)] bg-[var(--bg-deep)]/45">
-      <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <p className="section-kicker">Competências</p>
-        <h2 className="section-title">Stack e práticas</h2>
+    <section id="skills" className="section-band bg-[color-mix(in_srgb,var(--bg-panel)_65%,transparent)]">
+      <div className="shell">
+        <p className="kicker">Módulo 02</p>
+        <h2 className="section-heading mt-3">Inventário técnico</h2>
+        <p className="mt-3 max-w-2xl text-[var(--ink-muted)]">
+          Catálogo do que uso no dia a dia para manter ERP, fiscal e integrações no ar.
+        </p>
 
-        <div className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-4 md:grid-cols-2">
           {groups.map((group) => (
-            <div key={group.title}>
-              <h3 className="font-display text-lg font-semibold text-[var(--ink)]">
-                {group.title}
-              </h3>
-              <ul className="mt-4 space-y-2">
+            <div key={group.code} className="module-frame overflow-hidden">
+              <div className="flex items-center justify-between border-b border-[var(--rule)] px-4 py-3">
+                <h3 className="font-display text-xl font-bold uppercase tracking-tight">
+                  {group.title}
+                </h3>
+                <span className="font-mono-label text-[11px] text-[var(--stamp)]">
+                  #{group.code}
+                </span>
+              </div>
+              <ul className="grid grid-cols-2 gap-px bg-[var(--rule)] sm:grid-cols-3">
                 {group.items.map((item) => (
                   <li
                     key={item}
-                    className="border-b border-[var(--line)] pb-2 text-sm text-[var(--ink-muted)]"
+                    className="bg-[color-mix(in_srgb,var(--bg)_88%,white)] px-3 py-3 font-mono-label text-xs uppercase tracking-[0.08em]"
                   >
                     {item}
                   </li>

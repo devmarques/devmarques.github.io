@@ -5,35 +5,51 @@ export function Hero() {
   return (
     <section
       id="topo"
-      className="relative flex min-h-[100svh] items-end overflow-hidden pb-16 pt-28 md:items-center md:pb-24 md:pt-24"
+      className="relative flex min-h-[100svh] items-end overflow-hidden pb-24 pt-28 md:items-center md:pb-28 md:pt-24"
     >
       <HeroVisual />
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-5 md:px-8">
-        <p className="hero-rise font-display text-[clamp(2.75rem,8vw,5.5rem)] font-bold leading-[0.95] tracking-tight text-[var(--ink)]">
-          {profile.name}
-        </p>
+      <div className="shell relative z-10 grid w-full gap-10 lg:grid-cols-[1.35fr_0.65fr] lg:items-end">
+        <div>
+          <p className="anim-rise kicker">Documento WM-00 · Portfólio profissional</p>
 
-        <div className="hero-rise-delay mt-6 max-w-xl md:mt-8">
-          <p className="text-xs font-medium uppercase tracking-[0.22em] text-[var(--accent)]">
-            {profile.role}
-          </p>
-          <h1 className="mt-3 font-display text-2xl font-semibold leading-snug tracking-tight text-[var(--ink)] md:text-3xl">
-            {profile.headline}
+          <h1 className="anim-rise-2 mt-5 font-display text-[clamp(3.4rem,13vw,8.2rem)] font-extrabold uppercase leading-[0.82] tracking-[-0.045em] text-[var(--ink)]">
+            Willian
+            <br />
+            Marques
           </h1>
-          <p className="mt-4 max-w-lg text-base leading-relaxed text-[var(--ink-muted)] md:text-lg">
-            {profile.summary}
+
+          <p className="anim-rise-3 mt-7 max-w-xl border-l-[3px] border-[var(--stamp)] pl-4 text-base leading-relaxed text-[var(--ink-muted)] md:text-lg">
+            {profile.headline} {profile.summary}
           </p>
+
+          <div className="anim-rise-3 mt-8 flex flex-wrap gap-3">
+            <a href="#projetos" className="btn-primary">
+              Abrir entregas
+            </a>
+            <a href="#contato" className="btn-ghost">
+              Falar comigo
+            </a>
+          </div>
         </div>
 
-        <div className="hero-rise-delay-2 mt-8 flex flex-wrap gap-3 md:mt-10">
-          <a href="#projetos" className="btn-primary">
-            Ver projetos
-          </a>
-          <a href="#contato" className="btn-ghost">
-            Contato
-          </a>
-        </div>
+        <aside className="anim-stamp relative mx-auto w-full max-w-xs lg:mx-0 lg:justify-self-end">
+          <div className="module-frame rotate-[-2deg] p-5">
+            <p className="font-mono-label text-[10px] uppercase tracking-[0.2em] text-[var(--ink-muted)]">
+              Carimbo de disponibilidade
+            </p>
+            <p className="mt-4 font-display text-3xl font-bold uppercase leading-none tracking-tight text-[var(--stamp)]">
+              Aberto
+              <br />
+              a vagas
+            </p>
+            <div className="mt-5 space-y-2 border-t border-dashed border-[var(--rule-strong)] pt-4 font-mono-label text-[11px] uppercase tracking-[0.12em]">
+              <p>{profile.role}</p>
+              <p>{profile.location}</p>
+              <p>8+ anos · ERP / Fiscal</p>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
   );
