@@ -7,19 +7,34 @@ export const profile = {
   email: "developer.marques@gmail.com",
   linkedin: "https://www.linkedin.com/in/willianmarques19",
   github: "https://github.com/devmarques",
+  yearsExperience: "8+",
   headline: "Sistemas ERP e aplicações corporativas de alta complexidade.",
   summary:
-    "Mais de 8 anos construindo e evoluindo sistemas comerciais, financeiros e fiscais — com foco em performance, estabilidade e integrações REST.",
+    "Desenvolvedor Senior com mais de 8 anos de experiência em sistemas ERP e aplicações corporativas de alta complexidade. Experiência em desenvolvimento e manutenção de sistemas comerciais, financeiros e fiscais, integrações REST, modelagem SQL e arquitetura baseada em boas práticas e padrões de projeto.",
+  summarySecondary:
+    "Atuação com Firebird, SQL Server, Oracle, APIs REST, orientação a objetos, Clean Code, otimização de consultas SQL e evolução de sistemas legados. Perfil analítico, com foco em performance, estabilidade e escalabilidade.",
   about: [
-    "Desenvolvedor Senior com atuação sólida em ERP e sistemas corporativos. Trabalho com manutenção e evolução de plataformas críticas, modelagem SQL e arquitetura baseada em boas práticas e padrões de projeto.",
-    "Experiência com Firebird, SQL Server, Oracle, APIs REST, orientação a objetos, Clean Code e modernização de sistemas legados. Perfil analítico, com atenção a performance, estabilidade e escalabilidade.",
+    "Desenvolvedor Senior com mais de 8 anos de experiência em sistemas ERP e aplicações corporativas de alta complexidade. Experiência em desenvolvimento e manutenção de sistemas comerciais, financeiros e fiscais, integrações REST, modelagem SQL e arquitetura baseada em boas práticas e padrões de projeto.",
+    "Atuação com Firebird, SQL Server, Oracle, APIs REST, orientação a objetos, Clean Code, otimização de consultas SQL e evolução de sistemas legados. Perfil analítico, com foco em performance, estabilidade e escalabilidade.",
   ],
-  formation:
-    "Tecnologia em Análise e Desenvolvimento de Sistemas — Uniasselvi (cursando)",
+  focusAreas: [
+    "Sistemas comerciais",
+    "Sistemas financeiros",
+    "Sistemas fiscais",
+    "Integrações REST",
+    "Modelagem SQL",
+    "Sistemas legados",
+  ],
+  traits: ["Perfil analítico", "Performance", "Estabilidade", "Escalabilidade"],
+  formation: {
+    course: "Tecnologia em Análise e Desenvolvimento de Sistemas",
+    institution: "Uniasselvi",
+    status: "Cursando",
+  },
 } as const;
 
 export const skills = {
-  languages: ["Delphi", "C#", "Java", "JavaScript", "Node.js"],
+  languages: ["Delphi", "C#", "Java", "JavaScript", "Node.js", "Uniface"],
   databases: ["Firebird", "SQL Server", "MySQL/MariaDB", "Oracle"],
   practices: [
     "POO",
@@ -29,8 +44,8 @@ export const skills = {
     "DAO",
     "MVP",
     "APIs REST",
-    "Horse Framework",
-    "Simple ORM",
+    "Modelagem SQL",
+    "Otimização de consultas SQL",
   ],
   tools: ["Git", "GitHub", "FireDAC", "Electron"],
 } as const;
@@ -41,9 +56,9 @@ export const experience = [
     role: "Analista e Desenvolvedor Uniface",
     period: "2024 — Atual",
     highlights: [
-      "Projetos para a Coamo Agroindustrial Cooperativa",
-      "Manutenção e evolução de sistemas corporativos",
-      "Correções, melhorias e sustentação de sistemas críticos",
+      "Atuação em projetos para a Coamo Agroindustrial Cooperativa.",
+      "Manutenção e evolução de sistemas corporativos.",
+      "Correções, melhorias e sustentação de sistemas críticos.",
     ],
   },
   {
@@ -51,10 +66,10 @@ export const experience = [
     role: "Desenvolvedor Delphi",
     period: "Jun/2022 — Dez/2023",
     highlights: [
-      "Desenvolvimento e manutenção de aplicações ERP em Delphi",
-      "Melhorias de performance em consultas SQL",
-      "Integrações REST e regras de negócio",
-      "Evolução de módulos fiscais e comerciais",
+      "Desenvolvimento e manutenção de aplicações ERP em Delphi.",
+      "Implementação de melhorias em performance de consultas SQL.",
+      "Atuação em integrações REST e regras de negócio.",
+      "Correções e evolução de módulos fiscais e comerciais.",
     ],
   },
   {
@@ -62,9 +77,8 @@ export const experience = [
     role: "Analista e Desenvolvedor Delphi",
     period: "Out/2016 — Out/2022",
     highlights: [
-      "ERP comercial com Delphi e MySQL",
-      "Regras fiscais e emissão de NFC-e/NF-e",
-      "Desenvolvimento e manutenção contínua do produto",
+      "Desenvolvimento e manutenção de ERP comercial utilizando Delphi e MySQL.",
+      "Atuação em regras fiscais e emissão de NFC-e/NF-e.",
     ],
   },
 ] as const;
@@ -73,33 +87,33 @@ export const projects = [
   {
     title: "ERP comercial e fiscal",
     description:
-      "Evolução de ERP com regras fiscais, emissão de NFC-e/NF-e e módulos comerciais de alta criticidade.",
+      "Desenvolvimento e manutenção de ERP comercial com regras fiscais e emissão de NFC-e/NF-e.",
     tags: ["Delphi", "MySQL", "Fiscal", "NFC-e/NF-e"],
     href: "https://www.linkedin.com/in/willianmarques19",
-    kind: "Experiência",
+    kind: "Quantum Tecnologia",
   },
   {
-    title: "Integrações REST em ERP",
+    title: "Integrações REST e regras de negócio",
     description:
-      "Integrações entre sistemas corporativos via APIs REST, com regras de negócio e sustentação em produção.",
-    tags: ["REST", "Delphi", "SQL", "Integração"],
+      "Integrações REST, regras de negócio e evolução de módulos fiscais e comerciais em ERP Delphi.",
+    tags: ["REST", "Delphi", "SQL", "Fiscal"],
     href: "https://www.linkedin.com/in/willianmarques19",
-    kind: "Experiência",
+    kind: "Guarani Sistemas",
   },
   {
-    title: "Performance em SQL",
+    title: "Performance em consultas SQL",
     description:
-      "Otimização de consultas e camadas de dados em ERPs (Firebird, SQL Server, Oracle, MySQL).",
-    tags: ["SQL", "Firebird", "SQL Server", "Oracle"],
+      "Implementação de melhorias de performance em consultas SQL em aplicações ERP.",
+    tags: ["SQL", "Performance", "ERP", "Delphi"],
     href: "https://www.linkedin.com/in/willianmarques19",
-    kind: "Experiência",
+    kind: "Guarani Sistemas",
   },
   {
     title: "Sistemas corporativos — Coamo",
     description:
-      "Manutenção e evolução de sistemas críticos em projetos para cooperativa agroindustrial de grande porte.",
-    tags: ["Uniface", "Corporativo", "Sustentação"],
+      "Manutenção, evolução e sustentação de sistemas críticos em projetos para a Coamo Agroindustrial Cooperativa.",
+    tags: ["Uniface", "Corporativo", "Sustentação", "Coamo"],
     href: "https://www.linkedin.com/in/willianmarques19",
-    kind: "Experiência",
+    kind: "TICOOP BRASIL",
   },
 ] as const;

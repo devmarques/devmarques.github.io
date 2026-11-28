@@ -6,11 +6,14 @@ export function About() {
       <div className="shell grid gap-10 lg:grid-cols-[0.85fr_1.35fr]">
         <div>
           <p className="kicker">Módulo 01</p>
-          <h2 className="section-heading mt-3">Quem opera o sistema</h2>
+          <h2 className="section-heading mt-3">Resumo profissional</h2>
+          <p className="mt-4 font-mono-label text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+            {profile.yearsExperience} anos · {profile.role}
+          </p>
         </div>
 
-        <div className="module-frame p-5 md:p-7">
-          <div className="grid gap-6 md:grid-cols-2">
+        <div className="space-y-4">
+          <div className="module-frame p-5 md:p-7">
             <div className="field-row md:col-span-2">
               <p className="font-mono-label text-[10px] uppercase tracking-[0.16em] text-[var(--ink-muted)]">
                 Identificação
@@ -20,29 +23,84 @@ export function About() {
               </p>
             </div>
 
-            {profile.about.map((paragraph, index) => (
-              <div key={paragraph} className="field-row md:col-span-2">
-                <p className="font-mono-label text-[10px] uppercase tracking-[0.16em] text-[var(--ink-muted)]">
-                  Bloco {String(index + 1).padStart(2, "0")}
-                </p>
-                <p className="text-[var(--ink-muted)] leading-relaxed">{paragraph}</p>
-              </div>
-            ))}
-
             <div className="field-row">
               <p className="font-mono-label text-[10px] uppercase tracking-[0.16em] text-[var(--ink-muted)]">
-                Formação
+                Resumo
               </p>
-              <p>{profile.formation}</p>
+              <p className="leading-relaxed text-[var(--ink-muted)]">{profile.summary}</p>
             </div>
 
             <div className="field-row">
               <p className="font-mono-label text-[10px] uppercase tracking-[0.16em] text-[var(--ink-muted)]">
-                Base
+                Atuação técnica
               </p>
-              <p>
-                {profile.location} · disponível para oportunidades
+              <p className="leading-relaxed text-[var(--ink-muted)]">
+                {profile.summarySecondary}
               </p>
+            </div>
+
+            <div className="field-row">
+              <p className="font-mono-label text-[10px] uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+                Contato
+              </p>
+              <p className="text-sm leading-relaxed">
+                {profile.location} · {profile.phone} · {profile.email}
+              </p>
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 inline-block text-sm text-[var(--stamp)] hover:underline"
+              >
+                LinkedIn
+              </a>
+            </div>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="module-frame p-5">
+              <p className="font-mono-label text-[10px] uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+                Domínios
+              </p>
+              <ul className="mt-3 space-y-2">
+                {profile.focusAreas.map((area) => (
+                  <li
+                    key={area}
+                    className="border-b border-[var(--rule)] pb-2 font-mono-label text-xs uppercase tracking-[0.08em]"
+                  >
+                    {area}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="module-frame p-5">
+              <p className="font-mono-label text-[10px] uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+                Formação
+              </p>
+              <p className="mt-3 font-display text-xl font-bold uppercase leading-tight tracking-tight">
+                {profile.formation.course}
+              </p>
+              <p className="mt-2 text-sm text-[var(--ink-muted)]">
+                {profile.formation.institution}
+              </p>
+              <p className="mt-4 inline-block border border-[var(--stamp)] px-2 py-1 font-mono-label text-[10px] uppercase tracking-[0.14em] text-[var(--stamp)]">
+                {profile.formation.status}
+              </p>
+
+              <p className="mt-6 font-mono-label text-[10px] uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+                Perfil
+              </p>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {profile.traits.map((trait) => (
+                  <li
+                    key={trait}
+                    className="border border-[var(--rule-strong)] px-2 py-1 font-mono-label text-[10px] uppercase tracking-[0.1em]"
+                  >
+                    {trait}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>

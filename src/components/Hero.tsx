@@ -11,7 +11,9 @@ export function Hero() {
 
       <div className="shell relative z-10 grid w-full gap-10 lg:grid-cols-[1.35fr_0.65fr] lg:items-end">
         <div>
-          <p className="anim-rise kicker">Documento WM-00 · Portfólio profissional</p>
+          <p className="anim-rise kicker">
+            Documento WM-00 · {profile.yearsExperience} anos em ERP
+          </p>
 
           <h1 className="anim-rise-2 mt-5 font-display text-[clamp(3.4rem,13vw,8.2rem)] font-extrabold uppercase leading-[0.82] tracking-[-0.045em] text-[var(--ink)]">
             Willian
@@ -19,16 +21,24 @@ export function Hero() {
             Marques
           </h1>
 
-          <p className="anim-rise-3 mt-7 max-w-xl border-l-[3px] border-[var(--stamp)] pl-4 text-base leading-relaxed text-[var(--ink-muted)] md:text-lg">
-            {profile.headline} {profile.summary}
+          <p className="anim-rise-3 mt-7 max-w-2xl border-l-[3px] border-[var(--stamp)] pl-4 text-base leading-relaxed text-[var(--ink-muted)] md:text-lg">
+            {profile.summary}
           </p>
 
           <div className="anim-rise-3 mt-8 flex flex-wrap gap-3">
-            <a href="#projetos" className="btn-primary">
-              Abrir entregas
+            <a href="#experiencia" className="btn-primary">
+              Ver experiência
             </a>
             <a href="#contato" className="btn-ghost">
-              Falar comigo
+              Contato
+            </a>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-ghost"
+            >
+              LinkedIn
             </a>
           </div>
         </div>
@@ -46,7 +56,8 @@ export function Hero() {
             <div className="mt-5 space-y-2 border-t border-dashed border-[var(--rule-strong)] pt-4 font-mono-label text-[11px] uppercase tracking-[0.12em]">
               <p>{profile.role}</p>
               <p>{profile.location}</p>
-              <p>8+ anos · ERP / Fiscal</p>
+              <p>Comercial · Financeiro · Fiscal</p>
+              <p>{profile.formation.status} · ADS Uniasselvi</p>
             </div>
           </div>
         </aside>
